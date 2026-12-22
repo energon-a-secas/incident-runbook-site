@@ -1,5 +1,6 @@
 import { chapters } from './content/index.js';
 import { escHtml, inline } from './utils.js';
+import { renderNow } from './now.js';
 
 function renderBlock(block) {
   switch (block.t) {
@@ -92,7 +93,7 @@ function renderChapter(chapter) {
 }
 
 export function renderDoc() {
-  document.getElementById('doc').innerHTML = chapters.map(renderChapter).join('');
+  document.getElementById('doc').innerHTML = renderNow() + chapters.map(renderChapter).join('');
 }
 
 export function renderToc() {

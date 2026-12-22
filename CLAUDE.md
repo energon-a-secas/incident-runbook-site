@@ -22,6 +22,7 @@ Then open http://localhost:8844. It must be served over HTTP. The app is ES modu
 | `js/content/ch7-plan-b.js` | 136 | `ch7` |
 | `js/content/ch2-preemptive.js` | 125 | `ch2` |
 | `js/content/ch5-understanding.js` | 125 | `ch5` |
+| `js/now.js` | 110 | `findSections`, `renderNow`, `initNow`: the first screen, for someone mid-incident |
 | `js/render.js` | 116 | `renderDoc`, `renderToc` |
 | `js/content/ch6-escalation.js` | 115 | `ch6` |
 | `js/content/ch1-reacting.js` | 110 | `ch1` |
@@ -48,7 +49,9 @@ No persisted state: everything lives in memory for the session.
 
 ## Gotchas
 
-TODO: the non-obvious failures. What broke here before, what looks wrong but is deliberate, what a reasonable change would break. This is the highest-value section, leave it empty rather than filling it with generic advice.
+- **The first screen is for a live incident.** "Is something broken right now?" comes before About This Manual. Keep the search, the ten minute pass and the alert list above any introduction.
+- **Section ids are anchors and must be unique across every chapter.** `how-to-read` existed in both the preface and the appendix, so the appendix link went to the preface. `tests/now.test.mjs` checks it.
+- New alert in the appendix: add the words people type for it to `ALIASES` in `js/now.js`.
 
 ## Do not touch
 
