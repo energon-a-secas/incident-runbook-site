@@ -6,7 +6,7 @@ export const appendixA = {
   summary: 'Twelve common alerts, each with the signal to read first, the moves that usually pay, and the misdiagnosis that usually costs an hour.',
   sections: [
     {
-      id: 'how-to-read',
+      id: 'fm-how-to-read',
       number: 'A.0',
       title: 'How to read this appendix',
       blocks: [

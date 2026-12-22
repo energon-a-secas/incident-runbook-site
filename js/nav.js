@@ -40,12 +40,12 @@ function keepVisible(item) {
 function update() {
   pending = false;
   const line = readingLine();
-  let current = sections[0];
+  let current = null;
   for (const section of sections) {
     if (section.getBoundingClientRect().top <= line) current = section;
     else break;
   }
-  if (current) setActive(current.dataset.section);
+  setActive(current ? current.dataset.section : '');
 }
 
 function onScroll() {
@@ -64,6 +64,7 @@ export function initScrollSpy() {
 
 export function stepSection(delta) {
   const index = sections.findIndex(s => s.dataset.section === state.activeSection);
+  // Above the first section nothing is active, so j opens section one.
   const next = sections[Math.min(sections.length - 1, Math.max(0, index + delta))];
   if (!next) return;
   next.scrollIntoView({ behavior: 'smooth', block: 'start' });
